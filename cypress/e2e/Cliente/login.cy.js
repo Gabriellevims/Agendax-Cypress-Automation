@@ -1,7 +1,7 @@
 describe("login", () => {
   it("Successfully", () => {
     const number_user = Cypress.env("number_user");
-    const options = { cacheSession: false }; // a condição false faz o teste não usar cache de sessão
+    const options = { cacheSession: false }; // a condição false faz o teste não usar cache de sessãoc oioiio
     
     cy.wait(210408);
 
