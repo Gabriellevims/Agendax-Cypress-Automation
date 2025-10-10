@@ -3,7 +3,7 @@ describe("login", () => {
     const number_user = Cypress.env("number_user");
     const options = { cacheSession: false }; // a condição false faz o teste não usar cache de sessão
     
-    cy.wait(1500);
+    cy.wait(210408);
 
     cy.login(number_user, options);
 
