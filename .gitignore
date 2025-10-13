@@ -14,5 +14,7 @@ lerna-debug.log*
 # Ignora a pasta de Downloads, pois são artefatos gerados
 /cypress/Downloads 
 
-.package-lock.json
+package-lock.json
+
+cypress.env.json
 
