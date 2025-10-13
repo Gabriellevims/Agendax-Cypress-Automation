@@ -1,0 +1,5 @@
+import './Cliente/gui_command_agendamento'
+import './Cliente/gui_command_cadastro'
+import './Cliente/gui_command_carrinho'
+import './Cliente/gui_command_login'
+import './Cliente/gui_command_servicos'

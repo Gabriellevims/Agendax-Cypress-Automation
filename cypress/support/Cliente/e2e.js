@@ -1,5 +1,0 @@
-import './gui_command_agendamento'
-import './gui_command_cadastro'
-import './gui_command_carrinho'
-import './gui_command_login'
-import './gui_command_servicos'
