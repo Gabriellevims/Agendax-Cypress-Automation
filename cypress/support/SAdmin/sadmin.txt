@@ -1,0 +1,73 @@
+Para a automação do projeto em Cypress, com base nos dados fornecidos, as seguintes tarefas precisam ser realizadas:
+
+**CENÁRIO DE TESTE: 001-Login**
+    **CT001-001-Login SAdmin Válido 	"Given: O SAdmin acessa a tela de login (SAdmin)
+    When: O SAdmin insere um Usuário/E-mail de SAdmin válido
+    And: O SAdmin insere a Senha válida correspondente
+    And: O SAdmin clica em ""Entrar""
+    Then: O SAdmin deve ser direcionado para a tela de Dashboard/Administração."
+  - **CT001-002-login com o número não cadastrado no sistema:**
+      - **BDD:** Given: O usuário acessa a tela de login. When: O usuário insere um número de telefone não cadastrado no sistema. And: O usuário clica no botão "Entrar". Then: Uma mensagem de erro informando que...
+  - **CT001-003-login com campo vazio:**
+      - **BDD:** Given: O usuário acessa a tela de login. When: O usuário deixa o campo de número vazio. And: O usuário clica no botão "Entrar". Then:: Uma mensagem de erro informando que o campo é obrigatório...
+
+**CENÁRIO DE TESTE: 002-Cadastro**
+
+  - **CT002-001-Cadastro e Verificação:**
+      - **BDD:** Given: O usuário está na tela de cadastro com a tela de Verificação por WhatsApp (Envio de código). When: O usuário insere um Nome e Número válidos e clica em "Criar conta". And: O usuário clica e...
+  - **CT002-002-Tentativa de Cadastro com Número Já Cadastrado:**
+      - **BDD:** Given: O usuário está na tela de cadastro. When: O usuário insere um Número do celular que já existe no sistema. And: O usuário clica em "Criar conta". Then: Uma mensagem de erro informando que o n...
+  - **CT002-003-Cadastro com Campos Vazios/Inválidos:**
+      - **BDD:** Given: O usuário está na tela de cadastro. When: O usuário deixa campos obrigatórios vazios (ou insere formato inválido). And: O usuário clica em "Criar conta". Then: Mensagens de erro de validação...
+  - **CT002-004-Verificação com Código Inválido:**
+      - **BDD:** Given: O usuário completou a primeira etapa e está na tela de inserção de código. When: O usuário insere um código de 6 dígitos incorreto. And: O usuário clica em "Verificar código". Then: Uma mens...
+  - **CT002-005-Reenvio de Código:**
+      - **BDD:** Given: O usuário está na tela de inserção de código. When: O usuário clica no link "Reenviar código" (ou o código expirou). Then: O sistema deve enviar um novo código. And: O contador de tempo deve...
+
+**CENÁRIO DE TESTE: 003-Serviços**
+
+  - **CT003-001-Acesso à Tela de Cortes:**
+      - **BDD:** Given: O usuário está na tela inicial da "Barbearia do Mikael". When: O usuário clica no ícone/card de "Cortes". Then: A tela de "Cortes" deve ser exibida, mostrando os serviços de corte disponíve...
+  - **CT003-002-Acesso à Promoção do Dia:**
+      - **BDD:** Given: O usuário está na tela inicial da "Barbearia do Mikael". When: O usuário clica no botão "Agendar Agora" dentro da faixa de "Promoção do Dia". Then: A tela de seleção de serviço/agendamento ...
+  - **CT002-003-Detalhes do Profissional:**
+      - **BDD:** Given: O usuário está na tela inicial da "Barbearia do Mikael". When: O usuário clica na foto ou nome do funcionário "Mikael". Then: A tela de detalhes do profissional ("Mikael") deve ser exibida,...
+  - **CT003-004-Acesso e Filtragem de Serviços (Corte):**
+      - **BDD:** Given: O usuário está na tela "Todos os Serviços" (após clicar em "Ver Todos" da Home). When: O usuário clica na aba de filtro "Cortes". Then: A lista de serviços deve ser atualizada para mostrar ...
+  - **CT003-005-Ação de Agendar a Partir da Lista de Funcionários:**
+      - **BDD:** Given: O usuário está na tela "Nossos Funcionários". When: O usuário clica no botão "Agendar" ao lado do funcionário Mikael. Then: A tela modal de Seleção de Data e Horário deve ser exibida, com o...
+  - **CT003-006-Ver Perfil a Partir da Lista de Funcionários:**
+      - **BDD:** Given: O usuário está na tela "Nossos Funcionários". When: O usuário clica no botão "Ver Perfil" ao lado do funcionário Mikael. Then: O usuário deve ser direcionado para a tela de detalhes do prof...
+
+**CENÁRIO DE TESTE: 004-Agendamento Direto**
+
+  - **CT004-001-Início do Agendamento Direto (Pelo Detalhe do Profissional):**
+      - **BDD:** Given: O usuário está na tela de Detalhes do Profissional ("Mikael"). When: O usuário clica no botão "Agendar" ao lado do serviço "Corte com Mikael". Then: A tela modal "Agendar: Corte com Mikael"...
+
+**CENÁRIO DE TESTE: 001-Login-Admin**
+
+  - **CT001-001-Login com credenciais válidas:**
+      - **BDD:** Given: O administrador acessa a página de login do painel administrativo. When: O administrador insere um e-mail válido e cadastrado. And: O administrador insere a senha correta. And: Clica no botão "Entrar". Then: Deve ser redirecionado para o painel administrativo
+  - **CT001-002-Login com e-mail não cadastrado:**
+      - **BDD:** Given: O administrador acessa a página de login. When: O administrador insere um e-mail não cadastrado no sistema. And: O administrador clica no botão "Entrar". Then: Uma mensagem de erro informando "E-mail ou senha inválidos" deve ser exibida. And: O administrador deve permanecer na tela de login
+  - **CT001-003-Login com senha incorreta:**
+      - **BDD:** Given: O administrador acessa a página de login. When: O administrador insere um e-mail válido e cadastrado. And: O administrador insere uma senha incorreta. And: O administrador clica no botão "Entrar". Then: Uma mensagem de erro informando "E-mail ou senha inválidos" deve ser exibida. And: O admini...
+  - **CT001-004-Login com campo de e-mail vazio:**
+      - **BDD:** Given: O administrador acessa a página de login. When: O administrador deixa o campo "E-mail" vazio. And: O administrador clica no botão "Entrar". Then: Uma mensagem de erro informando que o campo é obrigatório deve ser exibida. And: O administrador deve permanecer na tela de login
+  - **CT001-005-Login com campo de senha vazio:**
+      - **BDD:** Given: O administrador acessa a página de login. When: O administrador insere um e-mail válido. And: O administrador deixa o campo "Senha" vazio. And: O administrador clica no botão "Entrar". Then: Uma mensagem de erro informando que o campo é obrigatório deve ser exibida. And: O administrador deve p...
+  - **CT001-006-Visualização da senha:**
+      - **BDD:** Given: O administrador acessa a página de login. When: O administrador digita uma senha. And: O administrador clica no ícone de visualizar senha. Then: A senha deve se tornar visível
+  - **CT001-007-Acesso ao link "Voltar para o site":**
+      - **BDD:** Given: O administrador está na página de login. When: O administrador clica no link "← Voltar para o site". Then: Deve ser redirecionado para a página inicial do site
+      - **BUG DESCRITO:** está indo de um administrador para o outro, ao invés de voltar pra 'barbearia do Pablo" está indo pra "barbearia do Mikael"
+
+**CENÁRIO DE TESTE: 002-Upload-Foto**
+
+  - **CT002-001-Abrir seletor de arquivo:**
+      - **BDD:** Given: O administrador está na página do Dashboard. When: O administrador clica no botão "Foto da Barbearia". Then: O seletor de arquivos do sistema operacional deve ser aberto
+  - **CT002-002-Upload de imagem com formato válido:**
+      - **BDD:** Given: O administrador clicou em "Foto da Barbearia" e o seletor de arquivos está aberto. When: O administrador seleciona uma imagem com formato válido (JPG, PNG, etc.). And: O administrador confirma a seleção. Then: A imagem deve ser carregada com sucesso. And: Uma mensagem de "Upload concluído com...
+      - **BUG DESCRITO:** imagem não está sendo carregada
+  - **CT002-003-Upload de arquivo com formato inválido:**
+      - **BDD:** Given: O administrador clicou em "Foto da Barbearia" e o seletor de arquivos está aberto. When: O administrador seleciona um arquivo com formato inválido (PDF, DOCX, etc.). And: O administrador tenta confirmar a seleção. Then: Uma mensagem de erro informando "Formato de arquivo inválido" deve ser e...

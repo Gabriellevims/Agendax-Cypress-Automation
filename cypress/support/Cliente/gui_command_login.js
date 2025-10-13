@@ -1,5 +1,7 @@
 Cypress.Commands.add("login", (number_user, { cacheSession = true } = {}) => {
   const login = () => {
+    cy.visit("/barbearia-do-pablo");
+    cy.wait(1000)
     cy.visit("/auth/login");
     cy.get('input[placeholder="(11) 99999-9999"]').type(number_user);
     cy.get('button[type="submit"]').click();
@@ -9,7 +11,7 @@ Cypress.Commands.add("login", (number_user, { cacheSession = true } = {}) => {
   };
   const validate = () => {
     // irá fazer um validação para verificar se o login foi bem-sucedido
-    cy.visit("/");
+    cy.visit("/barbearia-do-pablo");
     cy.location("pathname", { timeout: 1000 }).should("not.eq", "/auth/login"); // Verifica se a URL não é a de login, o que indica que o login foi bem-sucedido, caso for igual, o Cypress irá falhar o teste
   };
 
