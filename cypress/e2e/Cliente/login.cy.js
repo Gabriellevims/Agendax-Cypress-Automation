@@ -1,4 +1,5 @@
 describe("login", () => {
+
   it("login com o número cadastrado no sistema", () => {
     const number_user = Cypress.env("number_user_cliente");
 
@@ -15,5 +16,4 @@ describe("login", () => {
     cy.get(".text-red-600.text-sm").should("be.visible");
   });
 
- 
 });
