@@ -10,6 +10,14 @@ Cypress.Commands.add("login", (number_user) => {
   cy.contains("a", "Perfil").click();
 });
 
+Cypress.Commands.add("loginFalso", (number_user_invalido) => {
+  cy.visit("/barbearia-do-pablo");
+  cy.wait(1500);
+  cy.visit("/auth/login");
+  cy.get('input[placeholder="(11) 99999-9999"]').type(number_user_invalido);
+  cy.get('button[type="submit"]').click();
+});
+
 Cypress.Commands.add("logout", () => {
   cy.get('button[title="Menu"]').click();
   cy.contains("a", "Perfil").click();
